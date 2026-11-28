@@ -1,6 +1,6 @@
 /* Steady service worker (classic script). Cache-first app shell, versioned cache.
    VERSION must equal APP_VERSION in config.js (checked by tests/logic.test.mjs). */
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const CACHE = 'steady-' + VERSION;
 const SHELL = [
   './',

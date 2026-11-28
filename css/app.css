@@ -245,6 +245,14 @@ html {
 @supports (font: -apple-system-body) {
   html { font: -apple-system-body; }
 }
+/* iOS 26 installed web app (viewport-fit=cover + black-translucent): while the page is
+   shorter than the screen, WebKit gives a viewport short by the status-bar height, so the
+   fixed tab bar and background stop above the bottom edge (WebKit bug 301108).
+   Making html at least screen-tall restores the full viewport. min() keeps it a no-op
+   where the top inset is 0. */
+@media (display-mode: standalone) {
+  html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); }
+}
 body {
   margin: 0;
   min-height: 100dvh;
