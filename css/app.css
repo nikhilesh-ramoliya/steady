@@ -49,8 +49,8 @@
   --glass-sat: 180%;
 
   /* chrome geometry */
-  --tabbar-h: 62px;
-  --tabbar-h-min: 50px;
+  --tabbar-h: 56px;
+  --tabbar-h-min: 56px; /* icon-only bar: no shrink on scroll */
   --tabbar-inset-x: 20px;
   --tabbar-bottom: max(12px, calc(var(--sab) - 10px));
   --tab-pill-inset: 4px;
@@ -418,10 +418,11 @@ main#view {
   font-size: var(--t-caption2); line-height: var(--lh-caption2); font-weight: 600;
   transition: color var(--dur-fast) ease;
 }
-.tab .icon { width: 24px; height: 24px; stroke-width: 2; }
+.tab .icon { width: 26px; height: 26px; stroke-width: 2; }
+/* Phone bar is icon-only: labels stay in the DOM as the links' accessible names. */
 .tab > span {
-  display: block; overflow: hidden; white-space: nowrap; max-height: 2em;
-  transition: opacity var(--dur-snappy) var(--ease-snappy), transform var(--dur-snappy) var(--ease-snappy), max-height var(--dur-snappy) var(--ease-snappy);
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 .tab[aria-current="page"] { color: var(--tab-active); }
 .tab[aria-current="page"] .icon { stroke-width: 2.4; }
@@ -440,7 +441,6 @@ main#view {
 .tab-indicator.squish { animation: tab-squish var(--dur-snappy) var(--ease-snappy); }
 @keyframes tab-squish { 50% { scale: 1.06 .92; } }
 html.tabbar-min .tabbar { height: var(--tabbar-h-min); }
-html.tabbar-min .tab > span { opacity: 0; transform: translateY(4px); max-height: 0; }
 
 /* ---------- 5.2 inline glass nav bar + scroll edge ---------- */
 .navbar {
@@ -1095,7 +1095,10 @@ html:has(.fab) .toasts { bottom: calc(var(--tabbar-bottom) + var(--tabbar-h) + 1
   }
   .tab { border-radius: 40px; }
   html.tabbar-min .tabbar { height: auto; }
-  html.tabbar-min .tab > span { opacity: 1; transform: none; max-height: 2em; }
+  /* wide-screen side rail keeps visible labels */
+  .tab > span {
+    position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: hidden;
+  }
   main#view {
     padding-left: calc(var(--rail-w) + 40px + var(--sal)); padding-bottom: 40px;
     max-width: calc(var(--maxw) + var(--rail-w) + 80px);
