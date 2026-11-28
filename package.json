@@ -1,0 +1,12 @@
+{
+  "name": "steady",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Steady: an offline-first habit tracker PWA with Google Drive backup. No build step, no runtime dependencies.",
+  "scripts": {
+    "test": "node --test tests/",
+    "icons": "node tools/make-icons.mjs",
+    "serve": "python3 tools/serve.py 8080"
+  }
+}

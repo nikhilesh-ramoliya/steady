@@ -1,0 +1,12 @@
+# Steady on Vercel: upload only the files the app serves at runtime.
+# Runtime files (all kept): index.html, sw.js, config.js, manifest.webmanifest,
+# css/, js/, icons/. Everything in sw.js SHELL comes from these.
+docs/
+tests/
+tools/
+README.md
+package.json
+node_modules/
+.git/
+.DS_Store
+*.log
